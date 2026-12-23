@@ -1,4 +1,4 @@
-// The four building blocks a lesson can use: Callout, Comparison,
+// The building blocks a lesson can use: Callout, Comparison,
 // Information and the code block. Each one is a function that takes what you
 // wrote in the lesson and returns the HTML to show.
 //
@@ -201,6 +201,31 @@ export function CodeBlock({ children, ...props }) {
   );
 }
 
+
+// ---------------------------------------------------------- KnowledgeCheck
+// One multiple-choice question with feedback.
+//
+//   <KnowledgeCheck question="..." options={["A","B"]} answer={1} feedback="..." />
+export function KnowledgeCheck({ question, options, answer, feedback }) {
+  const [picked, setPicked] = useState(null);
+  if (!question || !Array.isArray(options) || options.length < 2) {
+    throw new Error('A KnowledgeCheck needs a question and at least two options.');
+  }
+  return (
+    <fieldset className="knowledge-check">
+      <legend>{question}</legend>
+      {options.map((option, i) => (
+        <label key={option}>
+          <input type="radio" name={question} checked={picked === i} onChange={() => setPicked(i)} /> {option}
+        </label>
+      ))}
+      {picked !== null && (
+        <p role="status">{picked === answer ? 'Correct. ' : 'Not quite. '}{feedback}</p>
+      )}
+    </fieldset>
+  );
+}
+
 // The names a lesson can use. `pre` is the HTML element behind a fenced code
 // block, so mapping it here is what sends code blocks through CodeBlock.
 export const components = {
@@ -208,5 +233,6 @@ export const components = {
   Information,
   Comparison,
   ComparisonItem,
+  KnowledgeCheck,
   pre: CodeBlock,
 };
