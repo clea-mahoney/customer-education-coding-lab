@@ -9,6 +9,7 @@ import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import rehypeHighlight from 'rehype-highlight';
 
 export default defineConfig({
+  base: '/customer-education-coding-lab/',
   plugins: [
     // Lets the project read .mdx files: Markdown that can also use components.
     mdx({

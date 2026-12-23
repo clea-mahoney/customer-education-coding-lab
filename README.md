@@ -4,6 +4,8 @@ A hands-on, learning-out-loud project for customer education folks who want to t
 
 Built from [Gladys Bos-Wicaksono's Owlchemy Lab template](https://github.com/gladysboswicaksono/owlchemy-lab). Read her case study, [Building Learning That Scales](https://meettheowl.com/building-learning-that-scales), for the Mews workflow behind it. Thank you, Gladys.
 
+Preview the lessons: https://clea-mahoney.github.io/customer-education-coding-lab/ Lesson 1 is open. Lessons 2 onward open January 5, 2027.
+
 ## What you will make
 
 One small, shareable lesson on a topic you pick. Everyone starts from the same lab, so final results will differ. We compare them and reflect in Slack: [Slack link placeholder].

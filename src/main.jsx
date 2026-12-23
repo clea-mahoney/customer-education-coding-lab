@@ -34,6 +34,9 @@ const lessons = Object.keys(files)
 
 // The part of the address after # says which lesson to show, for example
 // http://127.0.0.1:5173/#learning-activity
+const UNLOCK_DATE = new Date('2027-01-05T00:00:00');
+const isLocked = (position) => position > 0 && new Date() < UNLOCK_DATE;
+
 const subscribe = (callback) => {
   window.addEventListener('hashchange', callback);
   return () => window.removeEventListener('hashchange', callback);
@@ -132,7 +135,7 @@ function App() {
                     aria-current={item === lesson ? 'page' : undefined}
                   >
                     <span className="lesson-number">{position + 1}</span>
-                    {item.title}
+                    {item.title}{isLocked(position) ? ' (opens Jan 5)' : ''}
                   </a>
                 </li>
               ))}
@@ -155,10 +158,13 @@ function App() {
             )}
           </header>
 
-          <LessonProblem key={lesson.id} file={lesson.file}>
-            {/* The lesson text, with the four components made available. */}
-            <Content components={components} />
-          </LessonProblem>
+          {isLocked(index) ? (
+            <p>This lesson opens January 5, 2027 for the cohort. Start with Lesson 1 and post your intro in Slack.</p>
+          ) : (
+            <LessonProblem key={lesson.id} file={lesson.file}>
+              <Content components={components} />
+            </LessonProblem>
+          )}
 
           <nav className="pager" aria-label="Previous and next lesson">
             {previous ? (
