@@ -13,7 +13,7 @@
    ========================================================================== */
 :root {
   /* Page */
-  --page: #fffbf5; /* warm cream background */
+  --page: #ffffff; /* white background */
   --surface: #ffffff; /* cards and code */
   --ink: #1f2437; /* body text, 14.9 */
   --muted: #545b70; /* secondary text, 6.6 */
@@ -155,7 +155,7 @@ button:hover {
 code {
   padding: 0.1em 0.35em;
   border-radius: 4px;
-  background: #f1ece2;
+  background: #f3f4f6;
   font-family: var(--mono);
   font-size: 0.88em;
   overflow-wrap: anywhere;
@@ -196,7 +196,7 @@ code {
 }
 .site-header {
   padding: var(--space-3) 0;
-  border-bottom: 1px solid #e3dccf;
+  border-bottom: 1px solid #e5e7eb;
   background: var(--surface);
   /* The stripe across the top. Decoration only, so the light sun colour
      is allowed here. */
@@ -262,7 +262,7 @@ code {
   height: 1.9rem;
   flex: none;
   border-radius: 50%;
-  background: #f1ece2;
+  background: #f3f4f6;
   color: var(--ink);
   font-size: 0.85rem;
 }
@@ -290,7 +290,7 @@ main {
 .lesson-header {
   margin-bottom: var(--space-3);
   padding-bottom: var(--space-3);
-  border-bottom: 1px solid #e3dccf;
+  border-bottom: 1px solid #e5e7eb;
 }
 .lesson-header > :last-child {
   margin-bottom: 0;
@@ -302,7 +302,7 @@ main {
   gap: var(--space-2);
   margin-top: var(--space-4);
   padding-top: var(--space-3);
-  border-top: 1px solid #e3dccf;
+  border-top: 1px solid #e5e7eb;
 }
 .pager a {
   display: inline-flex;
@@ -326,7 +326,7 @@ main {
 }
 .site-footer {
   padding: var(--space-3) 0;
-  border-top: 1px solid #e3dccf;
+  border-top: 1px solid #e5e7eb;
   color: var(--muted);
   font-size: 0.95rem;
 }
@@ -452,7 +452,7 @@ main {
   gap: var(--space-2);
   padding: 0.4rem 0.5rem 0.4rem var(--space-2);
   border-bottom: 1px solid var(--line);
-  background: #f7f3ea;
+  background: #f9fafb;
   font-size: 0.9rem;
 }
 .code-language {
