@@ -126,6 +126,9 @@ function App() {
           <p className="site-tagline">
             Git-Based Authoring 101. Edit a lesson file, save it, and watch this page change.
           </p>
+          <p>All lessons unlock on January 5th, 2027.</p>
+          <details>
+            <summary>Lessons</summary>
           <nav aria-label="Lessons">
             <ol className="lesson-list">
               {lessons.map((item, position) => (
@@ -135,12 +138,13 @@ function App() {
                     aria-current={item === lesson ? 'page' : undefined}
                   >
                     <span className="lesson-number">{position + 1}</span>
-                    {item.title}{isLocked(position) ? ' (opens Jan 5)' : ''}
+                    {item.title}
                   </a>
                 </li>
               ))}
             </ol>
           </nav>
+          </details>
         </div>
       </header>
 
@@ -159,7 +163,7 @@ function App() {
           </header>
 
           {isLocked(index) ? (
-            <p>This lesson opens January 5, 2027 for the cohort. Start with Lesson 1 and post your intro in Slack.</p>
+            <p>Locked until January 5th, 2027.</p>
           ) : (
             <LessonProblem key={lesson.id} file={lesson.file}>
               <Content components={components} />
