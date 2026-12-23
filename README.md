@@ -28,7 +28,7 @@ One small, shareable lesson on a topic you pick. Everyone starts from the same l
 8. [Publish and share](lessons/08-publish-and-share.mdx) (30 minutes)
 9. [Reflect and compare](lessons/09-reflect-and-compare.mdx) (25 minutes)
 
-Each lesson follows the same shape: Outcome, Intro with what to look for, Activity, Reflection with a Slack invite. Lessons where you try a simple version first add an Improvement prompt for the slightly harder version.
+Each lesson follows the same shape: Lesson overview, Intro with what to look for, Activity, Reflection with a Slack invite. Lessons where you try a simple version first add an Improvement prompt for the slightly harder version.
 
 ## Start here
 
