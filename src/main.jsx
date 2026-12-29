@@ -12,6 +12,9 @@ import { createRoot } from 'react-dom/client';
 import { components } from './components.jsx';
 import './theme.css';
 
+// Switch this off before the cohort starts to restore the weekly schedule.
+const draftPreview = true;
+
 // Collect every .mdx file in the lessons folder. Adding a file there adds a
 // lesson here. There is no second list to update.
 const files = import.meta.glob('../lessons/*.mdx', { eager: true });
@@ -23,11 +26,12 @@ const lessons = Object.keys(files)
   .map((path) => {
     const file = path.split('/').pop();
     const { default: Content, frontmatter = {} } = files[path];
+    const title = frontmatter.title ?? file;
     return {
       file,
       Content,
       id: frontmatter.id ?? file.replace(/^\d+-|\.mdx$/g, ''),
-      title: frontmatter.title ?? file,
+      title: draftPreview ? `[Draft] ${title}` : title,
       description: frontmatter.description,
     };
   });
@@ -36,7 +40,9 @@ const lessons = Object.keys(files)
 const firstRelease = null;
 const week = 7 * 24 * 60 * 60 * 1000;
 const isLocked = (position) =>
-  position > 0 && (!firstRelease || Date.now() < Date.parse(firstRelease) + (position - 1) * week);
+  !draftPreview &&
+  position > 0 &&
+  (!firstRelease || Date.now() < Date.parse(firstRelease) + (position - 1) * week);
 
 const subscribe = (callback) => {
   window.addEventListener('hashchange', callback);
@@ -134,7 +140,13 @@ function App() {
         <div className="page">
           <h1 className="site-name">Customer Education Coding Lab</h1>
           <p className="site-tagline">
-            <strong>New lessons unlock weekly</strong>; follow along with Clea in the Customer Education Slack group to ask questions, share your own examples, and learn from your peers.
+            {draftPreview ? (
+              'All nine lessons are open for feedback.'
+            ) : (
+              <>
+                <strong>New lessons unlock weekly</strong>; follow along with Clea in the Customer Education Slack group to ask questions, share your own examples, and learn from your peers.
+              </>
+            )}
           </p>
           <details ref={menu}>
             <summary>
@@ -165,7 +177,9 @@ function App() {
                 ))}
               </ol>
             </nav>
-            <a className="preview-link" href="https://github.com/clea-mahoney/customer-education-coding-lab#follow-along">Preview all nine activities on GitHub</a>
+            {!draftPreview && (
+              <a className="preview-link" href="https://github.com/clea-mahoney/customer-education-coding-lab#follow-along">Preview all nine activities on GitHub</a>
+            )}
           </details>
         </div>
       </header>
