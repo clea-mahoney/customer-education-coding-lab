@@ -32,10 +32,11 @@ const lessons = Object.keys(files)
     };
   });
 
-// The part of the address after # says which lesson to show, for example
-// http://127.0.0.1:5173/#learning-activity
-const UNLOCK_DATE = new Date('2027-01-05T00:00:00');
-const isLocked = (position) => position > 0 && new Date() < UNLOCK_DATE;
+// Set this to the ISO timestamp for Lesson 2 once the group chooses a start date.
+const firstRelease = null;
+const week = 7 * 24 * 60 * 60 * 1000;
+const isLocked = (position) =>
+  position > 0 && (!firstRelease || Date.now() < Date.parse(firstRelease) + (position - 1) * week);
 
 const subscribe = (callback) => {
   window.addEventListener('hashchange', callback);
@@ -124,27 +125,26 @@ function App() {
         <div className="page">
           <p className="site-name">Customer Education Coding Lab</p>
           <p className="site-tagline">
-            A companion to <a href="https://learn.meettheowl.com/get-to-know-git">Get to Know Git</a> by Gladys Bos-Wicaksono.
-            Work in your own copy of <a href="https://github.com/gladysboswicaksono/owlchemy-lab">Owlchemy Lab</a>.
+            <strong>New lessons unlock weekly</strong>; follow along with Clea in the Customer Education Slack group to ask questions, share your own examples, and learn from your peers.
           </p>
-          {isLocked(1) && <p>Lessons 2–9 open January 5, 2027. You can start Gladys’s course now. <a href="https://github.com/clea-mahoney/customer-education-coding-lab#follow-along">Preview all nine activities on GitHub</a>.</p>}
           <details>
             <summary>Lessons</summary>
-          <nav aria-label="Lessons">
-            <ol className="lesson-list">
-              {lessons.map((item, position) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    aria-current={item === lesson ? 'page' : undefined}
-                  >
-                    <span className="lesson-number">{position + 1}</span>
-                    {item.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+            <nav aria-label="Lessons">
+              <ol className="lesson-list">
+                {lessons.map((item, position) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      aria-current={item === lesson ? 'page' : undefined}
+                    >
+                      <span className="lesson-number">{position + 1}</span>
+                      {item.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            <a className="preview-link" href="https://github.com/clea-mahoney/customer-education-coding-lab#follow-along">Preview all nine activities on GitHub</a>
           </details>
         </div>
       </header>
@@ -152,9 +152,6 @@ function App() {
       <main id="main" className="page">
         <article className="reading">
           <header className="lesson-header">
-            <p className="eyebrow">
-              Lesson {index + 1} of {lessons.length}
-            </p>
             <h1 ref={heading} tabIndex={-1}>
               {lesson.title}
             </h1>
@@ -164,8 +161,7 @@ function App() {
           </header>
 
           {isLocked(index) ? (
-            <p>This activity opens January 5, 2027. Start with <a href="#overview">Lesson 1</a> and
-              {' '}<a href="https://learn.meettheowl.com/get-to-know-git">Gladys’s course</a> while you wait.</p>
+            <p>This lesson is coming up. <a href="#overview">Return to the first lesson</a>.</p>
           ) : (
             <LessonProblem key={lesson.id} file={lesson.file}>
               <Content components={components} />
@@ -189,16 +185,6 @@ function App() {
           </nav>
         </article>
       </main>
-
-      <footer className="site-footer">
-        <div className="page">
-          <p>
-            This guide uses <a href="https://github.com/gladysboswicaksono/owlchemy-lab">Gladys’s Owlchemy Lab</a> to display
-            the group activities. Read her case study, <a href="https://meettheowl.com/building-learning-that-scales">Building Learning That Scales</a>.
-            Keep your notes in your own thread. This guide doesn’t save them.
-          </p>
-        </div>
-      </footer>
     </>
   );
 }

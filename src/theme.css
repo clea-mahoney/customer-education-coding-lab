@@ -209,16 +209,61 @@ code {
     )
     1 0 0 0;
 }
+.site-header .page {
+  position: relative;
+}
 .site-name {
   margin: 0;
-  font-size: 1.25rem;
+  padding-right: 7.5rem;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  font-size: clamp(1.15rem, 3vw, 1.45rem);
   font-weight: 800;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 30rem) {
+  .site-name {
+    max-width: 23rem;
+    text-wrap: balance;
+  }
 }
 .site-tagline {
-  margin: 0 0 var(--space-2);
+  margin: 0.65rem 0 0;
   color: var(--muted);
   font-size: 1rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.site-tagline strong {
+  color: var(--teal-dark);
+}
+.site-header summary {
+  position: absolute;
+  top: 0;
+  right: 0;
+  cursor: pointer;
+  padding: 0.55rem 0.85rem;
+  color: var(--teal-dark);
+  background: #edf7f6;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.65;
+}
+.site-header summary:hover,
+.site-header details[open] summary {
+  background: var(--teal-dark);
+  color: white;
+}
+.site-header nav {
+  margin-top: var(--space-2);
+}
+.preview-link {
+  display: inline-block;
+  padding-block: 0.75rem;
+  font-size: 0.95rem;
 }
 .lesson-list {
   display: grid;
@@ -270,14 +315,6 @@ code {
 main {
   padding: var(--space-4) 0;
 }
-.eyebrow {
-  margin: 0 0 var(--space-1);
-  color: var(--teal);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 .intro {
   color: var(--muted);
   font-size: 1.25rem;
@@ -320,15 +357,6 @@ main {
   background: var(--teal-dark);
   color: #ffffff;
   text-decoration: underline;
-}
-.site-footer {
-  padding: var(--space-3) 0;
-  border-top: 1px solid #e5e7eb;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-.site-footer p {
-  margin: 0;
 }
 /* Shown when a lesson breaks a component rule. */
 .lesson-problem {
@@ -423,7 +451,6 @@ main {
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 .comparison-card h3 {
   margin: var(--space-2) 0 var(--space-1);
@@ -504,7 +531,7 @@ pre code.hljs {
 
 /* On paper, drop the navigation and buttons and keep the lesson. */
 @media print {
-  .site-header nav,
+  .site-header details,
   .skip-link,
   .pager,
   .code-toolbar button {
