@@ -2,21 +2,21 @@
 
 [Open the guide online](https://clea-mahoney.github.io/customer-education-coding-lab/)
 
-We’re making one small lesson each and comparing how we got there. Which parts made us pause? How did someone else solve the same problem? What did we change after seeing their work?
+Choose what you want to get out of the lab. Any one of these counts: share your own copy of the template, write and revise a lesson using Git, or join the conversation in Slack.
 
 ## Where to start
 
-- **Required course:** Take [Gladys Bos-Wicaksono’s Get to Know Git](https://learn.meettheowl.com/get-to-know-git) before the lab or alongside it. Start with the introduction and What is Git? before activity 3. Finish the course through its conclusion by activity 7.
+- **If you’re building:** Take [Gladys Bos-Wicaksono’s Get to Know Git](https://learn.meettheowl.com/get-to-know-git) before the lab or alongside it. Start with the introduction and What is Git? before activity 3. Finish the course through its conclusion by activity 7.
 - **Your project:** Follow the course to make your own copy of [Gladys’s Owlchemy Lab](https://github.com/gladysboswicaksono/owlchemy-lab). Keep using that copy for the whole project. If you already have one from the course, pick up where you left off.
-- **This guide:** Keep a single Slack thread for your work so others can follow your decisions.
+- **If you’re joining in Slack:** Ask a question, offer a suggestion or encourage a peer. You can start with someone else’s thread.
 
 New lessons unlock weekly.
 
 ## Follow along
 
-| Activity | Course checkpoint | What to share |
+| Activity | Course checkpoint | Ideas for sharing |
 | --- | --- | --- |
-| [1. Same template, different lessons](lessons/01-overview.mdx) | Introduction | A question you want to see someone else work through |
+| [1. Same template, different lessons](lessons/01-overview.mdx) | Pick a goal | One thing you’re curious about |
 | [2. Pick one customer task](lessons/02-pick-your-topic.mdx) | What is Git? | Two openings and why you chose one |
 | [3. Make your own copy](lessons/03-set-up.mdx) | Create Your Repository through Local Preview | Your first stuck point |
 | [4. Write the first draft](lessons/04-edit-first-lesson.mdx) | Draft Your Lesson | A rough screenshot |
@@ -24,7 +24,7 @@ New lessons unlock weekly.
 | [6. Break it and fix it](lessons/06-break-and-fix.mdx) | Local checks | The clue that helped you fix an error |
 | [7. Ask for a second pair of eyes](lessons/07-review-like-a-team.mdx) | Commit and push, then finish the course | One change from a peer’s feedback |
 | [8. Share your lesson](lessons/08-publish-and-share.mdx) | After the course. Cloudflare Pages is optional. | A recording or live link |
-| [9. Compare the paths we took](lessons/09-reflect-and-compare.mdx) | Compare two other threads | A decision you changed |
+| [9. Compare the paths we took](lessons/09-reflect-and-compare.mdx) | Revisit a thread | Something that helped you |
 
 ## Credit
 
