@@ -125,7 +125,7 @@ a:hover {
   outline-offset: 3px;
   border-radius: 4px;
 }
-h1:focus-visible {
+.lesson-header h2:focus-visible {
   outline-offset: 8px;
 }
 ::selection {
@@ -194,45 +194,28 @@ code {
   transform: none;
   color: #ffffff;
 }
+/* Keep Lessons in the upper left. Its list expands in the normal page flow. */
 .site-header {
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid #e5e7eb;
-  background: var(--surface);
-  /* The stripe across the top. Decoration only, so the light sun colour
-     is allowed here. */
-  border-top: 6px solid transparent;
-  border-image: linear-gradient(
-      90deg,
-      var(--teal),
-      var(--sun) 55%,
-      var(--coral)
-    )
-    1 0 0 0;
+  padding: 1.5rem 0 1.25rem;
+  border-bottom: 1px solid #c9e3de;
+  background: #f1faf7;
 }
 .site-header .page {
   position: relative;
 }
 .site-name {
-  margin: 0;
-  padding-right: 7.5rem;
-  min-height: 2.75rem;
-  display: flex;
-  align-items: center;
-  font-size: clamp(1.15rem, 3vw, 1.45rem);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-@media (max-width: 30rem) {
-  .site-name {
-    max-width: 23rem;
-    text-wrap: balance;
-  }
+  margin: 0 0 0.9rem;
+  padding-left: 8.25rem;
+  font-size: clamp(2rem, 4.3vw, 2.375rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 .site-tagline {
-  margin: 0.65rem 0 0;
-  color: var(--muted);
-  font-size: 1rem;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.025rem;
   line-height: 1.55;
   text-wrap: pretty;
 }
@@ -242,23 +225,41 @@ code {
 .site-header summary {
   position: absolute;
   top: 0;
-  right: 0;
-  cursor: pointer;
-  padding: 0.55rem 0.85rem;
-  color: var(--teal-dark);
-  background: #edf7f6;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  color: white;
+  background: var(--teal);
   border-radius: var(--radius);
   font-size: 1rem;
   font-weight: 650;
-  line-height: 1.65;
+  cursor: pointer;
+}
+.site-header summary::-webkit-details-marker {
+  display: none;
 }
 .site-header summary:hover,
 .site-header details[open] summary {
   background: var(--teal-dark);
-  color: white;
 }
 .site-header nav {
   margin-top: var(--space-2);
+  padding: 0 0.5rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+@media (max-width: 43rem) {
+  .site-header {
+    padding-top: 1rem;
+  }
+  .site-name {
+    padding-left: 0;
+    padding-top: 3.65rem;
+    font-size: clamp(1.85rem, 6vw, 2.15rem);
+  }
 }
 .preview-link {
   display: inline-block;
@@ -313,21 +314,32 @@ code {
   color: var(--teal-dark);
 }
 main {
-  padding: var(--space-4) 0;
+  padding: clamp(1.5rem, 4vw, 2.25rem) 0 var(--space-4);
+}
+.lesson-header {
+  margin-bottom: var(--space-2);
+}
+.lesson-header h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 3vw, 1.8rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
 .intro {
+  margin: var(--space-1) 0 0;
   color: var(--muted);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   line-height: 1.5;
 }
-/* The title block of a lesson, with a thin line between it and the lesson. */
-.lesson-header {
-  margin-bottom: var(--space-3);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid #e5e7eb;
+.reading > h3 {
+  margin: 1.8rem 0 0.6rem;
+  font-size: clamp(1.22rem, 2.4vw, 1.4rem);
+  color: var(--coral);
+  letter-spacing: -0.012em;
 }
-.lesson-header > :last-child {
-  margin-bottom: 0;
+.reading > :is(p, ul, ol) {
+  text-wrap: pretty;
 }
 .pager {
   display: flex;
@@ -341,13 +353,17 @@ main {
 .pager a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem; /* space between the words and the arrow */
+  gap: 0.4rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   min-height: 2.75rem;
   font-weight: 600;
 }
 .pager-next {
   margin-left: auto;
-  padding: 0.4rem 1.2rem;
+  padding: 0.6rem 1.15rem;
+  line-height: 1.4;
+  text-wrap: balance;
   border-radius: 999px;
   background: var(--teal);
   color: #ffffff;

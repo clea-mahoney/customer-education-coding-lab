@@ -42,7 +42,11 @@ const subscribe = (callback) => {
   window.addEventListener('hashchange', callback);
   return () => window.removeEventListener('hashchange', callback);
 };
-const readHash = () => decodeURIComponent(window.location.hash.slice(1));
+const readHash = () => {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  // Preserve links shared before the sample lesson was renamed.
+  return id === 'pick-your-topic' ? 'pick-your-sample-lesson' : id;
+};
 
 // If a lesson cannot be displayed, show the reason in plain words instead
 // of a blank page.
@@ -68,6 +72,9 @@ class LessonProblem extends Component {
   }
 }
 
+// The lab title and the lesson title occupy the first two heading levels.
+const lessonComponents = { ...components, h2: 'h3', h3: 'h4' };
+
 function App() {
   const hash = useSyncExternalStore(subscribe, readHash);
   const index = Math.max(
@@ -76,6 +83,7 @@ function App() {
   );
   const lesson = lessons[index];
   const heading = useRef(null);
+  const menu = useRef(null);
   const firstRender = useRef(true);
 
   useEffect(() => {
@@ -88,6 +96,7 @@ function App() {
       firstRender.current = false;
       return;
     }
+    menu.current.open = false;
     window.scrollTo(0, 0);
     heading.current?.focus();
   }, [lesson]);
@@ -123,18 +132,30 @@ function App() {
 
       <header className="site-header">
         <div className="page">
-          <p className="site-name">Customer Education Coding Lab</p>
+          <h1 className="site-name">Customer Education Coding Lab</h1>
           <p className="site-tagline">
             <strong>New lessons unlock weekly</strong>; follow along with Clea in the Customer Education Slack group to ask questions, share your own examples, and learn from your peers.
           </p>
-          <details>
-            <summary>Lessons</summary>
+          <details ref={menu}>
+            <summary>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M2 4h16M2 10h16M2 16h16" />
+              </svg>
+              Lessons
+            </summary>
             <nav aria-label="Lessons">
               <ol className="lesson-list">
                 {lessons.map((item, position) => (
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
+                      onClick={() => {
+                        if (item === lesson) {
+                          menu.current.open = false;
+                          heading.current?.focus();
+                        }
+                      }}
                       aria-current={item === lesson ? 'page' : undefined}
                     >
                       <span className="lesson-number">{position + 1}</span>
@@ -152,9 +173,9 @@ function App() {
       <main id="main" className="page">
         <article className="reading">
           <header className="lesson-header">
-            <h1 ref={heading} tabIndex={-1}>
+            <h2 ref={heading} tabIndex={-1}>
               {lesson.title}
-            </h1>
+            </h2>
             {lesson.description && (
               <p className="intro">{lesson.description}</p>
             )}
@@ -164,7 +185,7 @@ function App() {
             <p>This lesson is coming up. <a href="#overview">Return to the first lesson</a>.</p>
           ) : (
             <LessonProblem key={lesson.id} file={lesson.file}>
-              <Content components={components} />
+              <Content components={lessonComponents} />
             </LessonProblem>
           )}
 
@@ -179,7 +200,6 @@ function App() {
             {next && (
               <a className="pager-next" href={`#${next.id}`}>
                 Next: {next.title}
-                <span aria-hidden="true"> →</span>
               </a>
             )}
           </nav>

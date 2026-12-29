@@ -1,21 +1,16 @@
 ---
 id: break-and-fix
 title: "Break it and fix it"
-description: "Practice finding the part of an error message that helps you recover."
 ---
 
 ## Make one small mistake
 
 Start with a working preview. Save a separate copy of your text outside the project so you can get it back.
 
-1. Find a block with a closing tag. You can use the tip from Lesson 5. Delete just the slash in `</Callout>` and save.
+1. Find a block with a closing tag. For example, try a tip that ends with `</Callout>`. Delete just the slash in `</Callout>` and save.
 2. Read the first error in the browser or terminal. Can you find the file name? The highlighted line might be where the problem became visible. Look a few lines above it, too.
 3. Put the slash back and save. If the page still looks wrong, undo your last change and compare it with your saved text.
 
 ## Check the fix
 
-In the same project folder, open a second terminal and run `npm run check`. Wait for it to finish. A successful check means the project passed its automated checks and built. Open the lesson again to see whether it still makes sense.
-
-## Which line helped?
-
-Share the one line that pointed you to the fix. What did you think had gone wrong when you first saw it?
+In the same project folder, open a second terminal and run `npm run check`. Wait for it to finish. Once it passes, open the lesson again. Which line in the error message helped you find the fix?

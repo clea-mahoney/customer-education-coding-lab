@@ -6,18 +6,18 @@ Choose what you want to get out of the lab. Any one of these counts: share your 
 
 ## Where to start
 
-- **If you’re building:** Take [Gladys Bos-Wicaksono’s Get to Know Git](https://learn.meettheowl.com/get-to-know-git) before the lab or alongside it. Start with the introduction and What is Git? before activity 3. Finish the course through its conclusion by activity 7.
-- **Your project:** Follow the course to make your own copy of [Gladys’s Owlchemy Lab](https://github.com/gladysboswicaksono/owlchemy-lab). Keep using that copy for the whole project. If you already have one from the course, pick up where you left off.
+- **If you’re building:** Take [Gladys Bos-Wicaksono’s Get to Know Git](https://learn.meettheowl.com/get-to-know-git) before the lab or alongside it. Start with the introduction and What is Git? before activity 2. Finish the course through its conclusion by activity 7.
+- **Your project:** Follow the course to make your own copy of [Gladys’s Owlchemy Lab](https://github.com/gladysboswicaksono/owlchemy-lab).
 - **If you’re joining in Slack:** Ask a question, offer a suggestion or encourage a peer. You can start with someone else’s thread.
 
 New lessons unlock weekly.
 
 ## Follow along
 
-| Activity | Course checkpoint | Ideas for sharing |
+| Activity | Course checkpoint | Ideas to try |
 | --- | --- | --- |
-| [1. Same template, different lessons](lessons/01-overview.mdx) | Pick a goal | One thing you’re curious about |
-| [2. Pick one customer task](lessons/02-pick-your-topic.mdx) | What is Git? | Two openings and why you chose one |
+| [1. How this works](lessons/01-overview.mdx) | Introduction and What is Git? | A question or a goal |
+| [2. Pick your sample lesson](lessons/02-pick-your-sample-lesson.mdx) | Choose an audience | Two ways to open a lesson |
 | [3. Make your own copy](lessons/03-set-up.mdx) | Create Your Repository through Local Preview | Your first stuck point |
 | [4. Write the first draft](lessons/04-edit-first-lesson.mdx) | Draft Your Lesson | A rough screenshot |
 | [5. Try one component](lessons/05-add-components.mdx) | Component examples | Before and after |
