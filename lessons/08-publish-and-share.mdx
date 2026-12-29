@@ -1,30 +1,26 @@
 ---
 id: publish-and-share
-title: "Publish and share"
-description: Build your lesson and share a link others can open.
+title: "Share your lesson"
+description: "Let another person try your work. Choose a recording or an optional public site."
 ---
 
-## Lesson overview
+## Pick a way to share
 
-By the end of this lesson, you'll:
+A short recording of your preview is enough for this lab. Walk through the learner’s decision and show what happens next. Check the recording for private details before you post it.
 
-- build the site with the check command
-- publish with GitHub Pages or your chosen host
-- share your final link with context
+Want a live link? Gladys describes Cloudflare Pages previews in [Building Learning That Scales](https://meettheowl.com/building-learning-that-scales). The walkthrough below is an optional group activity after her course. It publishes a public site from your own copy of Owlchemy Lab.
 
-Time: about 30 minutes.
+## Optional: publish with Cloudflare Pages
 
-## Intro
+1. Check **every lesson** in your copy for anything you don’t want public, including the example. Make sure the changes you want are on your main branch on GitHub. Run `npm run check` locally first.
+2. In [Cloudflare](https://dash.cloudflare.com/), go to **Workers & Pages**. Choose **Create application**, follow the **Pages** link and select **Import an existing Git repository**.
+3. Connect GitHub and select your own copy. Check the account and project name. Grant access only to the repository you plan to publish.
+4. Choose your main branch for production. Leave the root directory at the project root. Set the build command to `npm run build` and the output directory to `dist`.
+5. When you’re ready to make the site public, select **Save and Deploy**. Future pushes to the production branch can update the live site automatically.
+6. Open the `pages.dev` address in a private browser window, select your lesson and copy its full address. Try that address on your phone. Can you get straight to your lesson?
 
-Publishing turns your files into a page. GitHub Pages is the simplest path for this lab. Your final result should differ from everyone else's. That is the point.
+If the build stops on a Node version error, check the project’s required version in [Gladys’s README](https://github.com/gladysboswicaksono/owlchemy-lab#start-it). See [Cloudflare’s build settings](https://developers.cloudflare.com/pages/configuration/build-image/) for how to set `NODE_VERSION`.
 
-**What to look for:** Look for every publishing step that needs a developer, a ticket, or a permission you do not have.
+## In your thread
 
-## Activity
-
-Run `npm run check`, publish, open your live link on your phone, and fix anything broken.
-
-
-## Reflection
-
-Post your final link in Slack: [Slack link placeholder].
+Post your recording or live link and one thing you want someone to try. See [Cloudflare’s Git setup](https://developers.cloudflare.com/pages/get-started/git-integration/) if your dashboard looks different.

@@ -1,33 +1,21 @@
 ---
 id: break-and-fix
 title: "Break it and fix it"
-description: Make a small mistake on purpose and learn how errors talk to you.
+description: "Practice finding the part of an error message that helps you recover."
 ---
 
-## Lesson overview
+## Make one small mistake
 
-By the end of this lesson, you'll:
+Start with a working preview. Save a separate copy of your text outside the project so you can get it back.
 
-- read an error message and find the file and line
-- fix an unclosed component tag
-- run the check command before committing
+1. Find a block with a closing tag. You can use the tip from Lesson 5. Delete just the slash in `</Callout>` and save.
+2. Read the first error in the browser or terminal. Can you find the file name? The highlighted line might be where the problem became visible. Look a few lines above it, too.
+3. Put the slash back and save. If the page still looks wrong, undo your last change and compare it with your saved text.
 
-Time: about 25 minutes.
+## Check the fix
 
-## Intro
+In the same project folder, open a second terminal and run `npm run check`. Wait for it to finish. A successful check means the project passed its automated checks and built. Open the lesson again to see whether it still makes sense.
 
-Errors are part of authoring here. The browser overlay names the file and line. `npm run check` catches code and accessibility mistakes, then builds the site.
+## In your thread
 
-**What to look for:** Look for whether the error tells you what to do next in plain language.
-
-## Activity
-
-Break one tag, save, read the error, fix it, then run `npm run check`.
-
-## Improvement prompt
-
-Now try the slightly harder version: break a Comparison by removing one card, read the amber message, and fix it without looking at the example.
-
-## Reflection
-
-Post the clearest and worst error you saw in Slack: [Slack link placeholder].
+Finish this sentence: “I thought the error meant … The clue that helped was …” Share just the relevant line so others can recognize it later.

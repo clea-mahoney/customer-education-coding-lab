@@ -124,9 +124,10 @@ function App() {
         <div className="page">
           <p className="site-name">Customer Education Coding Lab</p>
           <p className="site-tagline">
-            Git-Based Authoring 101. Edit a lesson file, save it, and watch this page change.
+            A companion to <a href="https://learn.meettheowl.com/get-to-know-git">Get to Know Git</a> by Gladys Bos-Wicaksono.
+            Work in your own copy of <a href="https://github.com/gladysboswicaksono/owlchemy-lab">Owlchemy Lab</a>.
           </p>
-          <p>All lessons unlock on January 5th, 2027.</p>
+          {isLocked(1) && <p>Lessons 2–9 open January 5, 2027. You can start Gladys’s course now. <a href="https://github.com/clea-mahoney/customer-education-coding-lab#follow-along">Preview all nine activities on GitHub</a>.</p>}
           <details>
             <summary>Lessons</summary>
           <nav aria-label="Lessons">
@@ -163,7 +164,8 @@ function App() {
           </header>
 
           {isLocked(index) ? (
-            <p>Locked until January 5th, 2027.</p>
+            <p>This activity opens January 5, 2027. Start with <a href="#overview">Lesson 1</a> and
+              {' '}<a href="https://learn.meettheowl.com/get-to-know-git">Gladys’s course</a> while you wait.</p>
           ) : (
             <LessonProblem key={lesson.id} file={lesson.file}>
               <Content components={components} />
@@ -191,8 +193,9 @@ function App() {
       <footer className="site-footer">
         <div className="page">
           <p>
-            Nothing on this page is tracked or saved. It reads your files and
-            shows them.
+            This guide uses <a href="https://github.com/gladysboswicaksono/owlchemy-lab">Gladys’s Owlchemy Lab</a> to display
+            the group activities. Read her case study, <a href="https://meettheowl.com/building-learning-that-scales">Building Learning That Scales</a>.
+            Keep your notes in your own thread. This guide doesn’t save them.
           </p>
         </div>
       </footer>
