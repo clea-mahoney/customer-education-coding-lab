@@ -3,7 +3,7 @@
 // wrote in the lesson and returns the HTML to show.
 //
 // The colours and spacing are not here. They live in theme.css.
-import { Children, isValidElement, useId, useState } from 'react';
+import { Children, isValidElement, useEffect, useId, useState } from 'react';
 
 // A small line drawing. aria-hidden keeps screen readers from announcing
 // it, because the text label beside it already says the same thing.
@@ -234,5 +234,34 @@ export const components = {
   Comparison,
   ComparisonItem,
   KnowledgeCheck,
+  Checkpoint,
+  a: ExternalLink,
   pre: CodeBlock,
 };
+
+// ------------------------------------------------------------- Checkpoint
+// Clickable checklist. Progress saves in this browser only.
+export function Checkpoint({ items }) {
+  const key = `checkpoint:${items.join('|')}`;
+  const [checked, setChecked] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(key)) ?? items.map(() => false); }
+    catch { return items.map(() => false); }
+  });
+  useEffect(() => { try { localStorage.setItem(key, JSON.stringify(checked)); } catch { /* Storage unavailable; checkboxes still work for this visit. */ } }, [checked, key]);
+  return (
+    <fieldset className="checkpoint">
+      <legend>You are done when:</legend>
+      {items.map((item, i) => (
+        <label key={item}>
+          <input type="checkbox" checked={!!checked[i]} onChange={() => setChecked(checked.map((v, j) => j === i ? !v : v))} /> {item}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+// External links open in a new tab. Internal lesson links stay here.
+export function ExternalLink({ href, children, ...props }) {
+  const external = /^https?:\/\//.test(href ?? '');
+  return <a href={href} {...props} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>{children}</a>;
+}

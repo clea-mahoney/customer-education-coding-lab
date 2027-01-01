@@ -1,9 +1,5 @@
 # Customer Education Coding Lab: Git-Based Authoring 101
 
-Start with the guide: https://clea-mahoney.github.io/customer-education-coding-lab/
+Start here for an overview of the Coding Lab, and what you'll need to participate: https://clea-mahoney.github.io/customer-education-coding-lab/
 
-Lesson 1 is open. All lessons unlock on January 5th, 2027.
-
-When the guide tells you to make your own copy, click **Use this template** at the top of this repo.
-
-Built from [Gladys Bos-Wicaksono's Owlchemy Lab template](https://github.com/gladysboswicaksono/owlchemy-lab). Her case study: [Building Learning That Scales](https://meettheowl.com/building-learning-that-scales).
+This repo started from [Gladys Bos-Wicaksono's Owlchemy Lab template](https://github.com/gladysboswicaksono/owlchemy-lab), adapted into an async course for the customer education Slack community. The template is only a starting point. By the end, everyone's copy should look different, and comparing those differences is part of the learning experience.
